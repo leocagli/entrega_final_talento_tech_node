@@ -1,10 +1,10 @@
-// Frontend de la entrega: consume la API que corre en el mismo dominio.
+// Página de la entrega: consume la API que corre en el mismo dominio.
 const state = { token: null, editingId: null };
 
 const $ = (sel) => document.querySelector(sel);
 const money = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
 
-// ---------- Consola: muestra cada request y su respuesta ----------
+// ---------- Consola: muestra cada petición y su respuesta ----------
 function showInConsole({ method, url, body, status, data }) {
   const statusEl = $("#console-status");
   statusEl.textContent = status ? String(status) : "sin respuesta";
@@ -46,14 +46,14 @@ async function checkStatus() {
   const box = $("#status");
   const res = await api("GET", "/api", { auth: false, log: false });
   if (res.ok) {
-    const inMemory = String(res.data.database).startsWith("memoria");
+    const inMemory = String(res.data.baseDeDatos).startsWith("memoria");
     box.classList.add("ok");
-    $("#status-text").textContent = `API en línea · base de datos: ${inMemory ? "memoria (modo demo)" : "Firestore"}`;
+    $("#status-text").textContent = `API en línea · base de datos: ${inMemory ? "memoria (modo de prueba)" : "Firestore"}`;
     if (inMemory) {
       const note = $("#db-note");
       note.hidden = false;
       note.textContent =
-        "Firebase todavía no está configurado en este deploy, así que la API usa datos de ejemplo en memoria. " +
+        "Firebase todavía no está configurado en esta publicación, así que la API usa datos de ejemplo en memoria. " +
         "Los cambios pueden reiniciarse en cualquier momento. Con las variables de Firebase cargadas, los datos quedan guardados en Firestore.";
     }
   } else {
@@ -62,7 +62,7 @@ async function checkStatus() {
   }
 }
 
-// ---------- Login ----------
+// ---------- Inicio de sesión ----------
 $("#login-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const form = new FormData(e.target);
@@ -82,7 +82,7 @@ $("#login-form").addEventListener("submit", async (e) => {
     $("#products-panel").classList.remove("locked");
     $("#form-panel").classList.remove("locked");
     await Promise.all([loadCategories(), loadProducts()]);
-    // Dejamos la respuesta del login visible en la consola
+    // Dejamos la respuesta del inicio de sesión visible en la consola
     showInConsole({ method: "POST", url: "/auth/login", body: { email: form.get("email"), password: "••••••" }, status: res.status, data: { token: state.token } });
   }
 });

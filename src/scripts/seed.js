@@ -2,7 +2,7 @@
 import * as Product from "../models/product.model.js";
 
 if (!Product.usingFirestore) {
-  console.error("Configurá las variables FIREBASE_* en el .env antes de correr el seed");
+  console.error("Configurá las variables FIREBASE_* en el .env antes de cargar los productos");
   process.exit(1);
 }
 
@@ -18,7 +18,7 @@ try {
     const created = await Product.create({ ...product, createdAt: new Date().toISOString() });
     console.log(`Creado: ${created.title} (${created.id})`);
   }
-  console.log("Seed terminado");
+  console.log("Carga terminada");
   process.exit(0);
 } catch (error) {
   console.error("Error al cargar los productos:", error.message);

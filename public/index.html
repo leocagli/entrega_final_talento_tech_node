@@ -13,8 +13,8 @@
       <span class="brand">talento<span>tech</span> / node</span>
       <div class="nav-links">
         <a href="#arquitectura">Arquitectura</a>
-        <a href="#endpoints">Endpoints</a>
-        <a href="#demo">Demo</a>
+        <a href="#rutas">Rutas de la API</a>
+        <a href="#prueba">Prueba en vivo</a>
         <a href="https://github.com/leocagli/entrega_final_talento_tech_node" target="_blank" rel="noopener">GitHub</a>
       </div>
     </nav>
@@ -28,7 +28,7 @@
         <strong>Firebase Firestore</strong> y protege las rutas con <strong>tokens JWT</strong>.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#demo">Probar la demo</a>
+        <a class="btn btn-primary" href="#prueba">Probarla en vivo</a>
         <a class="btn btn-ghost" href="https://github.com/leocagli/entrega_final_talento_tech_node" target="_blank" rel="noopener">Ver el código</a>
       </div>
       <div class="status" id="status">
@@ -44,13 +44,13 @@
       <div class="cards">
         <article class="card">
           <span class="card-num">01</span>
-          <h3>CRUD completo</h3>
+          <h3>Alta, baja y modificación</h3>
           <p>Alta, consulta, modificación y baja de productos, con filtros por categoría y precio máximo.</p>
         </article>
         <article class="card">
           <span class="card-num">02</span>
           <h3>Autenticación JWT</h3>
-          <p>El login devuelve un token que vence en una hora. Sin token, las rutas de <code>/api</code> responden 401.</p>
+          <p>El inicio de sesión devuelve un token que vence en una hora. Sin token, las rutas de <code>/api</code> responden 401.</p>
         </article>
         <article class="card">
           <span class="card-num">03</span>
@@ -59,8 +59,8 @@
         </article>
         <article class="card">
           <span class="card-num">04</span>
-          <h3>Deploy en Vercel</h3>
-          <p>La API y esta página se publican juntas, como una función serverless. Cada push a <code>main</code> se despliega solo.</p>
+          <h3>Publicada en Vercel</h3>
+          <p>La API y esta página se publican juntas, como una función sin servidor (serverless). Cada cambio que se sube a la rama <code>main</code> se publica solo.</p>
         </article>
       </div>
     </section>
@@ -69,15 +69,15 @@
     <section class="wrap section" id="arquitectura">
       <h2>Cómo está construida</h2>
       <p class="section-lead">
-        El código está separado en capas. Cada una tiene una sola responsabilidad, así que una request
+        El código está separado en capas. Cada una tiene una sola responsabilidad, así que una petición
         recorre siempre el mismo camino:
       </p>
 
       <ol class="flow">
-        <li><span class="flow-tag">Request</span><span class="flow-desc">El cliente llama a la API</span></li>
+        <li><span class="flow-tag">Petición</span><span class="flow-desc">El cliente llama a la API</span></li>
         <li><span class="flow-tag">Rutas</span><code>src/routes</code><span class="flow-desc">Asocian cada URL y método con un controlador</span></li>
         <li><span class="flow-tag">Middleware</span><code>src/middlewares</code><span class="flow-desc">Verifica el token JWT antes de dejar pasar</span></li>
-        <li><span class="flow-tag">Controlador</span><code>src/controllers</code><span class="flow-desc">Lee la request y arma la respuesta HTTP</span></li>
+        <li><span class="flow-tag">Controlador</span><code>src/controllers</code><span class="flow-desc">Lee la petición y arma la respuesta HTTP</span></li>
         <li><span class="flow-tag">Servicio</span><code>src/services</code><span class="flow-desc">Valida los datos y aplica la lógica de negocio</span></li>
         <li><span class="flow-tag">Modelo</span><code>src/models</code><span class="flow-desc">Es la única capa que habla con la base de datos</span></li>
         <li><span class="flow-tag accent">Firestore</span><span class="flow-desc">Donde quedan guardados los productos</span></li>
@@ -90,14 +90,14 @@
       </p>
     </section>
 
-    <!-- Endpoints -->
-    <section class="wrap section" id="endpoints">
-      <h2>Endpoints</h2>
+    <!-- Rutas de la API -->
+    <section class="wrap section" id="rutas">
+      <h2>Rutas de la API</h2>
       <div class="table-wrap">
         <table class="endpoints">
-          <thead><tr><th>Método</th><th>Ruta</th><th>Token</th><th>Qué hace</th></tr></thead>
+          <thead><tr><th>Método</th><th>Ruta</th><th>¿Pide token?</th><th>Qué hace</th></tr></thead>
           <tbody>
-            <tr><td><span class="m m-post">POST</span></td><td><code>/auth/login</code></td><td>No</td><td>Recibe email y password, devuelve un token</td></tr>
+            <tr><td><span class="m m-post">POST</span></td><td><code>/auth/login</code></td><td>No</td><td>Recibe correo y contraseña, devuelve un token</td></tr>
             <tr><td><span class="m m-get">GET</span></td><td><code>/ping</code></td><td>No</td><td>Prueba de vida de la API</td></tr>
             <tr><td><span class="m m-get">GET</span></td><td><code>/api/products</code></td><td>Sí</td><td>Lista productos. Filtros: <code>?category=</code> y <code>?maxPrice=</code></td></tr>
             <tr><td><span class="m m-get">GET</span></td><td><code>/api/products/:id</code></td><td>Sí</td><td>Devuelve un producto</td></tr>
@@ -120,28 +120,28 @@
       </ul>
     </section>
 
-    <!-- Demo -->
-    <section class="section demo-section" id="demo">
+    <!-- Prueba en vivo -->
+    <section class="section demo-section" id="prueba">
       <div class="wrap">
-        <h2>Demo en vivo</h2>
+        <h2>Prueba en vivo</h2>
         <p class="section-lead">
-          Esta parte usa la API de verdad. Cada acción hace una request y abajo a la derecha se ve
+          Esta parte usa la API de verdad. Cada acción hace una petición y en el panel «Última respuesta» se ve
           exactamente qué se envió y qué respondió el servidor.
         </p>
         <p class="note" id="db-note" hidden></p>
 
         <div class="demo">
           <div class="demo-main">
-            <!-- Paso 1: login -->
+            <!-- Paso 1: inicio de sesión -->
             <div class="panel" id="login-panel">
               <h3><span class="step">1</span> Iniciar sesión</h3>
               <form id="login-form" class="form-row">
-                <label>Email<input type="email" name="email" value="admin@talentotech.com" required /></label>
-                <label>Password<input type="password" name="password" value="admin123" required /></label>
+                <label>Correo electrónico<input type="email" name="email" value="admin@talentotech.com" required /></label>
+                <label>Contraseña<input type="password" name="password" value="admin123" required /></label>
                 <button class="btn btn-primary" type="submit">Obtener token</button>
               </form>
               <p class="token" id="token-box" hidden></p>
-              <button class="link-btn" id="try-no-token" type="button">Probar /api/products sin token →</button>
+              <button class="link-btn" id="try-no-token" type="button">Probar /api/products sin token (debería dar error 401) →</button>
             </div>
 
             <!-- Paso 2: productos -->
@@ -156,7 +156,7 @@
                 </form>
                 <div class="table-wrap">
                   <table class="products">
-                    <thead><tr><th>Producto</th><th>Categoría</th><th class="num">Precio</th><th class="num">Stock</th><th></th></tr></thead>
+                    <thead><tr><th>Producto</th><th>Categoría</th><th class="num">Precio</th><th class="num">Unidades</th><th></th></tr></thead>
                     <tbody id="products-body"></tbody>
                   </table>
                 </div>
@@ -172,7 +172,7 @@
                   <label>Nombre<input name="title" placeholder="Ej: Buzo canguro" /></label>
                   <label>Categoría<input name="category" placeholder="Ej: buzos" /></label>
                   <label>Precio<input name="price" type="number" step="0.01" placeholder="Ej: 25000" /></label>
-                  <label>Stock<input name="stock" type="number" min="0" step="1" placeholder="0" /></label>
+                  <label>Unidades en stock<input name="stock" type="number" min="0" step="1" placeholder="0" /></label>
                   <label class="full">Descripción<input name="description" placeholder="Opcional" /></label>
                   <div class="full form-actions">
                     <button class="btn btn-primary" type="submit" id="submit-btn">Crear producto</button>
@@ -190,7 +190,7 @@
               <span>Última respuesta</span>
               <span class="console-status" id="console-status">—</span>
             </div>
-            <div class="console-req" id="console-req">Todavía no se hizo ninguna request.</div>
+            <div class="console-req" id="console-req">Todavía no se hizo ninguna petición.</div>
             <pre class="console-body" id="console-body"></pre>
           </aside>
         </div>

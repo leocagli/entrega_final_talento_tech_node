@@ -17,7 +17,7 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 
-// Frontend (carpeta public): página que explica la entrega y demo en vivo
+// Página web (carpeta public): explica la entrega y permite probar la API en vivo
 app.use(express.static(fileURLToPath(new URL("./public", import.meta.url))));
 
 // Rutas públicas
@@ -27,17 +27,17 @@ app.get("/ping", (req, res) => {
 
 app.get("/api", (req, res) => {
   res.json({
-    message: "API de productos - Entrega final Talento Tech",
-    database: usingFirestore ? "firestore" : "memoria (demo)",
-    endpoints: {
-      login: "POST /auth/login",
+    mensaje: "API de productos - Entrega final Talento Tech",
+    baseDeDatos: usingFirestore ? "firestore" : "memoria (modo de prueba)",
+    rutas: {
+      iniciarSesion: "POST /auth/login",
       ping: "GET /ping",
-      products: "GET /api/products?category=&maxPrice=",
-      categories: "GET /api/categories",
-      productById: "GET /api/products/:id",
-      create: "POST /api/products/create",
-      update: "PUT /api/products/:id",
-      remove: "DELETE /api/products/:id",
+      listarProductos: "GET /api/products?category=&maxPrice=",
+      categorias: "GET /api/categories",
+      verProducto: "GET /api/products/:id",
+      crearProducto: "POST /api/products/create",
+      modificarProducto: "PUT /api/products/:id",
+      eliminarProducto: "DELETE /api/products/:id",
     },
   });
 });

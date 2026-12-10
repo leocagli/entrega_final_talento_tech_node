@@ -1,4 +1,4 @@
-// Controladores: reciben la request, llaman al servicio y arman la respuesta.
+// Controladores: reciben la petición, llaman al servicio y arman la respuesta.
 // Los errores se pasan a next() y los resuelve el middleware de errores.
 import * as productsService from "../services/products.service.js";
 
@@ -41,7 +41,7 @@ export const update = async (req, res, next) => {
 export const remove = async (req, res, next) => {
   try {
     await productsService.deleteProduct(req.params.id);
-    res.status(200).json({ message: "Producto eliminado correctamente" });
+    res.status(200).json({ mensaje: "Producto eliminado correctamente" });
   } catch (error) {
     next(error);
   }

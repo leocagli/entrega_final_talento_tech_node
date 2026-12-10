@@ -11,7 +11,7 @@ const getAdminUser = () => ({
 
 export const login = ({ email, password } = {}) => {
   if (!email || !password) {
-    throw new HttpError(400, "Email y password son obligatorios");
+    throw new HttpError(400, "El correo y la contraseña son obligatorios");
   }
 
   const user = getAdminUser();
