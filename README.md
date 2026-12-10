@@ -1,6 +1,10 @@
 # Entrega final – Talento Tech · Node.js
 
-API REST para administrar productos, hecha con **Node.js + Express**, con datos en **Firebase Firestore** y rutas protegidas con **JWT**. Está lista para desplegar en **Vercel**.
+API REST para administrar productos, hecha con **Node.js + Express**, con datos en **Firebase Firestore** y rutas protegidas con **JWT**. Incluye un **frontend** que explica la entrega y permite probar la API en vivo, y está desplegada en **Vercel**.
+
+🔗 **Demo online:** https://entrega-final-talento-tech-node.vercel.app
+
+> Usuario de prueba: `admin@talentotech.com` / `admin123`
 
 ## Tecnologías
 
@@ -9,16 +13,26 @@ API REST para administrar productos, hecha con **Node.js + Express**, con datos 
 - jsonwebtoken (JWT)
 - dotenv y cors
 
+## Frontend
+
+En la carpeta `public/` hay una página (HTML, CSS y JavaScript sin frameworks) que Express sirve en la raíz del sitio. Tiene dos partes:
+
+1. **Explicación de la entrega:** qué incluye el proyecto, cómo está organizado en capas, la lista de endpoints y los códigos de respuesta.
+2. **Demo en vivo:** se conecta a la API real del mismo dominio. Permite iniciar sesión, listar y filtrar productos, ver el detalle, crearlos, editarlos y borrarlos. Una consola al costado muestra cada request enviada y la respuesta del servidor con su código de estado (también se puede probar qué pasa sin token o con datos inválidos).
+
+Como el frontend y la API se publican juntos, no hace falta configurar una URL aparte ni CORS.
+
 ## Estructura (arquitectura en capas)
 
 ```
 index.js                      # arranque de la app, middlewares y montaje de rutas
+public/                       # frontend: index.html, styles.css y app.js
 src/
 ├── config/firebase.js        # conexión a Firestore
 ├── routes/                   # definición de endpoints
 ├── controllers/              # reciben la request y arman la respuesta
 ├── services/                 # lógica de negocio y validaciones
-├── models/product.model.js   # acceso a datos (Firestore)
+├── models/                   # acceso a datos: Firestore (o memoria si no está configurado)
 ├── middlewares/              # autenticación JWT, 404 y manejo de errores
 ├── utils/                    # helpers de JWT y errores HTTP
 └── scripts/seed.js           # carga de productos de ejemplo
@@ -35,7 +49,11 @@ npm run seed            # (opcional) carga productos de ejemplo
 npm run dev             # o: npm start
 ```
 
-La API queda en `http://localhost:3000`.
+La página y la API quedan en `http://localhost:3000`.
+
+### Modo demo sin Firebase
+
+Si las variables `FIREBASE_*` no están cargadas, la API no falla: usa productos de ejemplo guardados en memoria y lo avisa en la consola y en `GET /api`. Sirve para probar todo sin base de datos, pero los cambios se pierden al reiniciar. Con las variables de Firebase configuradas, los datos se guardan en Firestore.
 
 ### Firebase
 
@@ -58,7 +76,8 @@ La API queda en `http://localhost:3000`.
 
 | Método | Ruta | Protegida | Descripción |
 |---|---|---|---|
-| GET | `/` | No | Información de la API |
+| GET | `/` | No | Frontend (explicación + demo) |
+| GET | `/api` | No | Información de la API y base de datos en uso |
 | GET | `/ping` | No | Prueba de vida (`pong`) |
 | POST | `/auth/login` | No | Devuelve un token JWT |
 | GET | `/api/products` | Sí | Lista productos (filtros `?category=` y `?maxPrice=`) |
@@ -112,6 +131,10 @@ Campos: `title` (texto, obligatorio), `price` (número mayor a 0, obligatorio), 
 
 ## Deploy en Vercel
 
+El proyecto está conectado a este repositorio: cada push a `main` se despliega solo en https://entrega-final-talento-tech-node.vercel.app
+
+Para desplegarlo en otra cuenta:
+
 1. Importar el repositorio en [vercel.com](https://vercel.com/new).
-2. En *Settings → Environment Variables* cargar las mismas variables del `.env`.
-3. Desplegar. El archivo `vercel.json` ya redirige todas las rutas a `index.js`.
+2. En *Settings → Environment Variables* cargar las mismas variables del `.env` (como mínimo `JWT_SECRET`; las de Firebase para usar Firestore).
+3. Desplegar. El archivo `vercel.json` manda todas las rutas a `index.js`, que sirve tanto la API como el frontend.
