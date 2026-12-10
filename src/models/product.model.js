@@ -1,46 +1,16 @@
-// Capa de datos: único lugar que habla con Firestore
-import { db } from "../config/firebase.js";
-import {
-  collection,
-  doc,
-  getDocs,
-  getDoc,
-  addDoc,
-  updateDoc,
-  deleteDoc,
-} from "firebase/firestore";
+// Modelo de productos.
+// Si están las variables de Firebase usa Firestore; si no, un almacenamiento en memoria
+// para que la demo funcione igual (los servicios no notan la diferencia).
+import "dotenv/config";
 
-const productsRef = collection(db, "products");
+export const usingFirestore = Boolean(process.env.FIREBASE_PROJECT_ID && process.env.FIREBASE_API_KEY);
 
-const toProduct = (snapshot) => ({ id: snapshot.id, ...snapshot.data() });
+const store = usingFirestore
+  ? await import("./firestore.store.js")
+  : await import("./memory.store.js");
 
-export const findAll = async () => {
-  const snapshot = await getDocs(productsRef);
-  return snapshot.docs.map(toProduct);
-};
+if (!usingFirestore) {
+  console.warn("Firebase no configurado: se usan datos en memoria (modo demo)");
+}
 
-export const findById = async (id) => {
-  const snapshot = await getDoc(doc(productsRef, id));
-  return snapshot.exists() ? toProduct(snapshot) : null;
-};
-
-export const create = async (data) => {
-  const docRef = await addDoc(productsRef, data);
-  return { id: docRef.id, ...data };
-};
-
-export const update = async (id, data) => {
-  const ref = doc(productsRef, id);
-  const snapshot = await getDoc(ref);
-  if (!snapshot.exists()) return null;
-  await updateDoc(ref, data);
-  return { ...toProduct(snapshot), ...data };
-};
-
-export const remove = async (id) => {
-  const ref = doc(productsRef, id);
-  const snapshot = await getDoc(ref);
-  if (!snapshot.exists()) return false;
-  await deleteDoc(ref);
-  return true;
-};
+export const { findAll, findById, create, update, remove } = store;

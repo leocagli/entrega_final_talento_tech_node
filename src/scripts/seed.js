@@ -1,6 +1,11 @@
 // Carga productos de ejemplo en Firestore. Uso: npm run seed
 import * as Product from "../models/product.model.js";
 
+if (!Product.usingFirestore) {
+  console.error("Configurá las variables FIREBASE_* en el .env antes de correr el seed");
+  process.exit(1);
+}
+
 const sampleProducts = [
   { title: "Remera básica", price: 12000, stock: 25, category: "remeras", description: "Algodón 100%" },
   { title: "Jean recto", price: 35000, stock: 10, category: "pantalones", description: "Denim azul" },
