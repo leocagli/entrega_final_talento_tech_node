@@ -2,9 +2,27 @@
 
 API REST para administrar productos, hecha con **Node.js + Express**, con datos en **Firebase Firestore** y rutas protegidas con **JWT**. Incluye un **frontend** que explica la entrega y permite probar la API en vivo, y está desplegada en **Vercel**.
 
-🔗 **Demo online:** https://entrega-final-talento-tech-node.vercel.app
+## 🌐 Página de la entrega
 
-> Usuario de prueba: `admin@talentotech.com` / `admin123`
+### 👉 [entrega-final-talento-tech-node.vercel.app](https://entrega-final-talento-tech-node.vercel.app)
+
+La página explica el proyecto y tiene una demo en vivo conectada a la API.
+Usuario de prueba: `admin@talentotech.com` / `admin123`
+
+[![Página de la entrega](docs/pagina-inicio.png)](https://entrega-final-talento-tech-node.vercel.app)
+
+<details>
+<summary>Ver más capturas</summary>
+
+**Arquitectura explicada en la página**
+
+![Arquitectura](docs/pagina-arquitectura.png)
+
+**Demo en vivo: login, productos y consola con cada request**
+
+![Demo en vivo](docs/pagina-demo.png)
+
+</details>
 
 ## Tecnologías
 
