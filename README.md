@@ -1,1 +1,117 @@
-# entrega_final_talento_tech_node
+# Entrega final – Talento Tech · Node.js
+
+API REST para administrar productos, hecha con **Node.js + Express**, con datos en **Firebase Firestore** y rutas protegidas con **JWT**. Está lista para desplegar en **Vercel**.
+
+## Tecnologías
+
+- Node.js (ES Modules) y Express 5
+- Firebase Firestore
+- jsonwebtoken (JWT)
+- dotenv y cors
+
+## Estructura (arquitectura en capas)
+
+```
+index.js                      # arranque de la app, middlewares y montaje de rutas
+src/
+├── config/firebase.js        # conexión a Firestore
+├── routes/                   # definición de endpoints
+├── controllers/              # reciben la request y arman la respuesta
+├── services/                 # lógica de negocio y validaciones
+├── models/product.model.js   # acceso a datos (Firestore)
+├── middlewares/              # autenticación JWT, 404 y manejo de errores
+├── utils/                    # helpers de JWT y errores HTTP
+└── scripts/seed.js           # carga de productos de ejemplo
+```
+
+## Instalación
+
+```bash
+git clone https://github.com/leocagli/entrega_final_talento_tech_node.git
+cd entrega_final_talento_tech_node
+npm install
+cp .env.example .env    # completar con tus datos de Firebase y una clave JWT
+npm run seed            # (opcional) carga productos de ejemplo
+npm run dev             # o: npm start
+```
+
+La API queda en `http://localhost:3000`.
+
+### Firebase
+
+1. Crear un proyecto en la [consola de Firebase](https://console.firebase.google.com/).
+2. Activar **Firestore Database**.
+3. En *Configuración del proyecto → Tus apps* registrar una app web y copiar los datos al `.env`.
+4. Los productos se guardan en la colección `products`.
+
+## Variables de entorno
+
+| Variable | Descripción |
+|---|---|
+| `PORT` | Puerto local (por defecto 3000) |
+| `JWT_SECRET` | Clave para firmar los tokens |
+| `JWT_EXPIRES_IN` | Duración del token (por defecto `1h`) |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Usuario habilitado para el login |
+| `FIREBASE_*` | Datos de la app web de Firebase |
+
+## Endpoints
+
+| Método | Ruta | Protegida | Descripción |
+|---|---|---|---|
+| GET | `/` | No | Información de la API |
+| GET | `/ping` | No | Prueba de vida (`pong`) |
+| POST | `/auth/login` | No | Devuelve un token JWT |
+| GET | `/api/products` | Sí | Lista productos (filtros `?category=` y `?maxPrice=`) |
+| GET | `/api/products/:id` | Sí | Devuelve un producto |
+| POST | `/api/products/create` | Sí | Crea un producto |
+| PUT | `/api/products/:id` | Sí | Actualiza campos de un producto |
+| DELETE | `/api/products/:id` | Sí | Elimina un producto |
+| GET | `/api/categories` | Sí | Categorías con cantidad de productos |
+
+Las rutas protegidas necesitan el header:
+
+```
+Authorization: Bearer <token>
+```
+
+### Ejemplos
+
+**Login**
+
+```http
+POST /auth/login
+Content-Type: application/json
+
+{ "email": "admin@talentotech.com", "password": "admin123" }
+```
+
+Respuesta `200`: `{ "token": "eyJhbGciOi..." }`
+
+**Crear producto**
+
+```http
+POST /api/products/create
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{ "title": "Remera básica", "price": 12000, "category": "remeras", "stock": 25 }
+```
+
+Campos: `title` (texto, obligatorio), `price` (número mayor a 0, obligatorio), `category` (texto, obligatorio), `stock` (entero ≥ 0, opcional), `description` (opcional).
+
+## Códigos de respuesta
+
+| Código | Cuándo |
+|---|---|
+| 200 / 201 | Operación correcta / producto creado |
+| 400 | Datos inválidos o JSON mal formado |
+| 401 | Falta el token o las credenciales son incorrectas |
+| 403 | Token inválido o vencido |
+| 404 | Producto o ruta inexistente |
+| 500 | Error del servidor (por ejemplo, falla de Firestore) |
+
+## Deploy en Vercel
+
+1. Importar el repositorio en [vercel.com](https://vercel.com/new).
+2. En *Settings → Environment Variables* cargar las mismas variables del `.env`.
+3. Desplegar. El archivo `vercel.json` ya redirige todas las rutas a `index.js`.
