@@ -8,7 +8,7 @@ import productsRouter from "./src/routes/products.routes.js";
 import { getCategories } from "./src/controllers/products.controller.js";
 import { verifyToken } from "./src/middlewares/auth.middleware.js";
 import { notFound, errorHandler } from "./src/middlewares/error.middleware.js";
-import { usingFirestore } from "./src/models/product.model.js";
+import { usingDatabase } from "./src/models/product.model.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -28,7 +28,7 @@ app.get("/ping", (req, res) => {
 app.get("/api", (req, res) => {
   res.json({
     mensaje: "API de productos - Entrega final Talento Tech",
-    baseDeDatos: usingFirestore ? "firestore" : "memoria (modo de prueba)",
+    baseDeDatos: usingDatabase ? "supabase (postgresql)" : "memoria (modo de prueba)",
     rutas: {
       iniciarSesion: "POST /auth/login",
       ping: "GET /ping",

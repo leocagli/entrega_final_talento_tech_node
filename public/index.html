@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>API de productos · Entrega final Talento Tech</title>
-  <meta name="description" content="Entrega final del curso de Backend con Node.js de Talento Tech: API REST de productos con Express, Firestore y JWT." />
+  <meta name="description" content="Entrega final del curso de Backend con Node.js de Talento Tech: API REST de productos con Express, Supabase (PostgreSQL) y JWT." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -23,9 +23,9 @@
       <p class="eyebrow">Entrega final · Curso de Backend con Node.js</p>
       <h1>API REST de productos</h1>
       <p class="lead">
-        Un backend para administrar el catálogo de una tienda: se pueden listar, buscar, crear,
+        Un servidor para administrar el catálogo de una tienda: se pueden listar, buscar, crear,
         editar y borrar productos. Está hecho con <strong>Node.js y Express</strong>, guarda los datos en
-        <strong>Firebase Firestore</strong> y protege las rutas con <strong>tokens JWT</strong>.
+        <strong>Supabase (PostgreSQL)</strong> y protege las rutas con <strong>tokens JWT</strong>.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#prueba">Probarla en vivo</a>
@@ -54,8 +54,8 @@
         </article>
         <article class="card">
           <span class="card-num">03</span>
-          <h3>Firestore</h3>
-          <p>Los productos se guardan en la colección <code>products</code>. La conexión se configura con variables de entorno.</p>
+          <h3>Base de datos en Supabase</h3>
+          <p>Los productos se guardan en la tabla <code>products</code> de PostgreSQL. La API crea la tabla sola la primera vez que se conecta.</p>
         </article>
         <article class="card">
           <span class="card-num">04</span>
@@ -80,7 +80,7 @@
         <li><span class="flow-tag">Controlador</span><code>src/controllers</code><span class="flow-desc">Lee la petición y arma la respuesta HTTP</span></li>
         <li><span class="flow-tag">Servicio</span><code>src/services</code><span class="flow-desc">Valida los datos y aplica la lógica de negocio</span></li>
         <li><span class="flow-tag">Modelo</span><code>src/models</code><span class="flow-desc">Es la única capa que habla con la base de datos</span></li>
-        <li><span class="flow-tag accent">Firestore</span><span class="flow-desc">Donde quedan guardados los productos</span></li>
+        <li><span class="flow-tag accent">Supabase</span><span class="flow-desc">Donde quedan guardados los productos</span></li>
       </ol>
 
       <p class="note">

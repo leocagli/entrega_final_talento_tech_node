@@ -1,16 +1,16 @@
 // Modelo de productos.
-// Si están las variables de Firebase usa Firestore; si no, un almacenamiento en memoria
-// para que la prueba funcione igual (los servicios no notan la diferencia).
-import "dotenv/config";
+// Si está configurada la base de datos de Supabase usa PostgreSQL; si no, un almacenamiento
+// en memoria para que la prueba funcione igual (los servicios no notan la diferencia).
+import { databaseUrl } from "../config/database.js";
 
-export const usingFirestore = Boolean(process.env.FIREBASE_PROJECT_ID && process.env.FIREBASE_API_KEY);
+export const usingDatabase = Boolean(databaseUrl);
 
-const store = usingFirestore
-  ? await import("./firestore.store.js")
+const store = usingDatabase
+  ? await import("./supabase.store.js")
   : await import("./memory.store.js");
 
-if (!usingFirestore) {
-  console.warn("Firebase no configurado: se usan datos en memoria (modo de prueba)");
+if (!usingDatabase) {
+  console.warn("Supabase no configurado: se usan datos en memoria (modo de prueba)");
 }
 
 export const { findAll, findById, create, update, remove } = store;

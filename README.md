@@ -1,6 +1,6 @@
 # Entrega final – Talento Tech · Node.js
 
-API REST para administrar productos, hecha con **Node.js y Express**, con los datos guardados en **Firebase Firestore** y las rutas protegidas con **tokens JWT**. Incluye una **página web** que explica la entrega y permite probar la API en vivo, y está publicada en **Vercel**.
+API REST para administrar productos, hecha con **Node.js y Express**, con los datos guardados en **Supabase (PostgreSQL)** y las rutas protegidas con **tokens JWT**. Incluye una **página web** que explica la entrega y permite probar la API en vivo, y está publicada en **Vercel**.
 
 ## 🌐 Página de la entrega
 
@@ -27,7 +27,7 @@ Usuario de prueba: `admin@talentotech.com` / contraseña `admin123`
 ## Tecnologías
 
 - Node.js (módulos ES) y Express 5
-- Firebase Firestore
+- Supabase (PostgreSQL) con el cliente `postgres`
 - jsonwebtoken (JWT)
 - dotenv y cors
 
@@ -46,14 +46,14 @@ Como la página y la API se publican juntas, no hace falta configurar otra direc
 index.js                      # arranque de la app, middlewares y rutas
 public/                       # página web: index.html, styles.css y app.js
 src/
-├── config/firebase.js        # conexión a Firestore
+├── config/database.js        # conexión a la base de datos de Supabase
 ├── routes/                   # definición de las rutas de la API
 ├── controllers/              # reciben la petición y arman la respuesta
 ├── services/                 # lógica de negocio y validaciones
-├── models/                   # acceso a los datos: Firestore (o memoria si no está configurado)
+├── models/                   # acceso a los datos: Supabase (o memoria si no está configurada)
 ├── middlewares/              # verificación del token, rutas inexistentes y manejo de errores
 ├── utils/                    # funciones de ayuda para JWT y errores HTTP
-└── scripts/seed.js           # carga de productos de ejemplo en Firestore
+└── scripts/seed.js           # agrega productos de ejemplo a la base
 ```
 
 ## Instalación
@@ -62,23 +62,42 @@ src/
 git clone https://github.com/leocagli/entrega_final_talento_tech_node.git
 cd entrega_final_talento_tech_node
 npm install
-cp .env.example .env    # completar con los datos de Firebase y una clave para JWT
-npm run seed            # (opcional) carga productos de ejemplo en Firestore
+cp .env.example .env    # completar POSTGRES_URL y una clave para JWT
+npm run seed            # (opcional) agrega más productos de ejemplo
 npm run dev             # o: npm start
 ```
 
 La página y la API quedan en `http://localhost:3000`.
 
-### Modo de prueba sin Firebase
+### Modo de prueba sin base de datos
 
-Si las variables `FIREBASE_*` no están cargadas, la API no falla: usa productos de ejemplo guardados en memoria y lo avisa en la consola y en `GET /api`. Sirve para probar todo sin base de datos, pero los cambios se pierden al reiniciar. Con las variables de Firebase configuradas, los datos se guardan en Firestore.
+Si la variable `POSTGRES_URL` no está cargada, la API no falla: usa productos de ejemplo guardados en memoria y lo avisa en la consola y en `GET /api`. Sirve para probar todo sin base de datos, pero los cambios se pierden al reiniciar. Con Supabase conectado, los datos se guardan en la base de datos.
 
-### Firebase
+### Supabase
 
-1. Crear un proyecto en la [consola de Firebase](https://console.firebase.google.com/).
-2. Activar **Firestore Database**.
-3. En *Configuración del proyecto → Tus apps*, registrar una app web y copiar sus datos al `.env`.
-4. Los productos se guardan en la colección `products`.
+**En Vercel (automático):**
+
+1. En el proyecto de Vercel, ir a *Storage → Create Database* (o al [Marketplace](https://vercel.com/marketplace/supabase)) y elegir **Supabase**.
+2. Conectarlo al proyecto. Vercel carga solo la variable `POSTGRES_URL` (y otras de Supabase).
+3. Volver a publicar. La primera vez que la API se conecta crea la tabla `products` y carga productos de ejemplo.
+
+**En tu compu:** copiar la *Connection string (URI)* de Supabase (*Project Settings → Database*) en `POSTGRES_URL` dentro del `.env`.
+
+La tabla que se crea es esta (no hace falta correr nada a mano):
+
+```sql
+create table products (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  price numeric(12, 2) not null check (price > 0),
+  category text not null,
+  stock integer not null default 0 check (stock >= 0),
+  description text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz
+);
+alter table products enable row level security; -- solo accede la API, no la API pública de Supabase
+```
 
 ## Variables de entorno
 
@@ -88,7 +107,7 @@ Si las variables `FIREBASE_*` no están cargadas, la API no falla: usa productos
 | `JWT_SECRET` | Clave para firmar los tokens |
 | `JWT_EXPIRES_IN` | Duración del token (por defecto `1h`) |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Correo y contraseña del usuario habilitado |
-| `FIREBASE_*` | Datos de la app web de Firebase |
+| `POSTGRES_URL` | Dirección de la base de datos de Supabase (en Vercel se carga sola) |
 
 ## Rutas de la API
 
@@ -153,7 +172,7 @@ Campos (con los mismos nombres que el ejemplo del curso):
 | 401 | No se envió el token o el correo y la contraseña no coinciden |
 | 403 | El token es inválido o ya venció |
 | 404 | El producto o la ruta no existen |
-| 500 | Error del servidor (por ejemplo, una falla de Firestore) |
+| 500 | Error del servidor (por ejemplo, una falla de la base de datos) |
 
 ## Publicación en Vercel
 
@@ -162,5 +181,5 @@ El proyecto está conectado a este repositorio: cada cambio que se sube a la ram
 Para publicarlo en otra cuenta:
 
 1. Importar el repositorio en [vercel.com](https://vercel.com/new).
-2. En *Settings → Environment Variables*, cargar las mismas variables del `.env` (como mínimo `JWT_SECRET`, y las de Firebase para usar Firestore).
+2. En *Settings → Environment Variables*, cargar las mismas variables del `.env` (como mínimo `JWT_SECRET`) y conectar Supabase desde el Marketplace de Vercel para que se cargue `POSTGRES_URL`.
 3. Publicar. El archivo `vercel.json` manda todas las rutas a `index.js`, que sirve tanto la API como la página.

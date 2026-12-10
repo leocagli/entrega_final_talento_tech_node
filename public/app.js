@@ -48,13 +48,13 @@ async function checkStatus() {
   if (res.ok) {
     const inMemory = String(res.data.baseDeDatos).startsWith("memoria");
     box.classList.add("ok");
-    $("#status-text").textContent = `API en línea · base de datos: ${inMemory ? "memoria (modo de prueba)" : "Firestore"}`;
+    $("#status-text").textContent = `API en línea · base de datos: ${inMemory ? "memoria (modo de prueba)" : "Supabase (PostgreSQL)"}`;
     if (inMemory) {
       const note = $("#db-note");
       note.hidden = false;
       note.textContent =
-        "Firebase todavía no está configurado en esta publicación, así que la API usa datos de ejemplo en memoria. " +
-        "Los cambios pueden reiniciarse en cualquier momento. Con las variables de Firebase cargadas, los datos quedan guardados en Firestore.";
+        "Supabase todavía no está conectado en esta publicación, así que la API usa datos de ejemplo en memoria. " +
+        "Los cambios pueden reiniciarse en cualquier momento. Con Supabase conectado, los datos quedan guardados en la base de datos.";
     }
   } else {
     box.classList.add("fail");

@@ -1,4 +1,4 @@
-// Almacenamiento en memoria: se usa solo si Firebase no está configurado.
+// Almacenamiento en memoria: se usa solo si Supabase no está configurado.
 // Sirve para probar la API sin base de datos; los datos se pierden al reiniciar.
 import { randomUUID } from "node:crypto";
 
